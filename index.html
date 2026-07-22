@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InfiCore Technologies — IT Solutions | SEO, Web Development & Automation</title>
+<meta name="description" content="InfiCore Technologies is an IT solutions company delivering SEO-first web development, e-commerce stores and business automation. 20+ live client websites worldwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FBFAF6;
+  --navy:#16223A;
+  --navy-deep:#0C1424;
+  --gold:#B8893B;
+  --gold-soft:#D9B36A;
+  --gold-tint:#F4EBDA;
+  --slate:#5D6373;
+  --line:#E9E4D8;
+  --white:#FFFFFF;
+  --radius:16px;
+  --display:'Marcellus',serif;
+  --body:'Manrope',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--ivory);color:var(--navy);line-height:1.65;overflow-x:hidden}
+::selection{background:var(--gold);color:#fff}
+
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+section{padding:100px 0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:12px}
+h2.section-title{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.6vw,48px);line-height:1.15;margin:16px 0 14px}
+.section-sub{color:var(--slate);max-width:580px;font-size:16.5px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:background .3s,box-shadow .3s}
+nav.scrolled{background:var(--ivory);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .mono{font-family:var(--display);font-size:26px;line-height:1;color:var(--navy)}
+.logo .mono b{font-weight:400;color:var(--gold)}
+.logo .word{display:flex;flex-direction:column}
+.logo .word .l1{font-family:var(--display);font-size:17px;letter-spacing:.14em;color:var(--navy)}
+.logo .word .l1 span{color:var(--gold)}
+.logo .word .l2{font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:var(--slate)}
+.nav-links{display:flex;gap:30px;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:var(--slate);font-size:14.5px;font-weight:600;transition:color .2s}
+.nav-links a:hover{color:var(--navy)}
+.nav-cta{background:var(--navy);color:#fff !important;padding:11px 22px;border-radius:99px;font-size:13.5px !important;letter-spacing:.02em;transition:background .25s,transform .25s}
+.nav-cta:hover{background:var(--gold);transform:translateY(-1px)}
+.burger{display:none;background:none;border:0;cursor:pointer;width:40px;height:40px;position:relative;z-index:120}
+.burger span{display:block;width:22px;height:2px;background:var(--navy);margin:5px auto;transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding:150px 0 90px;position:relative}
+.hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-bg::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(184,137,59,.14),transparent 65%);top:-180px;right:-160px}
+.hero-bg::after{content:"";position:absolute;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(22,34,58,.07),transparent 65%);bottom:-160px;left:-120px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;background:var(--white);border:1px solid var(--line);padding:9px 18px;border-radius:99px;font-size:13px;font-weight:600;color:var(--slate);box-shadow:0 2px 12px rgba(22,34,58,.05)}
+.dot{width:8px;height:8px;border-radius:50%;background:#1F9D55;position:relative}
+.dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:rgba(31,157,85,.3);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.6);opacity:0}}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,6vw,66px);line-height:1.08;letter-spacing:.005em;margin:24px 0 10px}
+h1 .gold{color:var(--gold)}
+.role-line{font-family:var(--display);font-size:clamp(20px,2.8vw,28px);color:var(--slate);min-height:1.5em}
+.role-line .swap{color:var(--gold);border-right:2px solid var(--gold);padding-right:3px;animation:blink 1s step-end infinite}
+@keyframes blink{50%{border-color:transparent}}
+.hero-desc{color:var(--slate);font-size:16.5px;max-width:530px;margin:22px 0 34px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:14.5px;padding:15px 30px;border-radius:99px;transition:transform .25s cubic-bezier(.2,.6,.2,1),box-shadow .25s,background .25s,color .25s;cursor:pointer;border:0}
+.btn-primary{background:var(--navy);color:#fff;box-shadow:0 10px 26px rgba(22,34,58,.24)}
+.btn-primary:hover{background:var(--gold);transform:translateY(-2px);box-shadow:0 14px 32px rgba(184,137,59,.35)}
+.btn-ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+.btn-ghost:hover{background:var(--navy);color:#fff;transform:translateY(-2px)}
+.btn svg{transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+.hero-stats{display:flex;gap:44px;margin-top:48px;flex-wrap:wrap}
+.stat .num{font-family:var(--display);font-size:36px;line-height:1.1}
+.stat .num em{color:var(--gold);font-style:normal}
+.stat .lbl{font-size:11.5px;color:var(--slate);letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-top:4px}
+
+/* hero monogram panel */
+.hero-visual{display:flex;justify-content:center}
+.mono-panel{position:relative;width:min(380px,82vw);aspect-ratio:1/1.06;background:var(--white);border:1px solid var(--line);border-radius:26px;box-shadow:0 30px 70px rgba(22,34,58,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.mono-panel::before{content:"";position:absolute;inset:14px;border:1px solid var(--gold-tint);border-radius:18px;pointer-events:none}
+.mono-mark{font-family:var(--display);font-size:clamp(120px,20vw,168px);line-height:1;letter-spacing:-.06em;display:flex}
+.mono-mark .i{color:var(--navy)}
+.mono-mark .c{color:var(--gold);margin-left:-.12em}
+.mono-word{font-family:var(--display);font-size:21px;letter-spacing:.2em;margin-top:14px}
+.mono-word span{color:var(--gold)}
+.mono-tag{font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:var(--slate);margin-top:8px;display:flex;align-items:center;gap:12px}
+.mono-tag::before,.mono-tag::after{content:"";width:26px;height:1px;background:var(--gold)}
+.float-chip{position:absolute;z-index:2;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:10px 16px;box-shadow:0 12px 28px rgba(22,34,58,.12);font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:9px;animation:floaty 5s ease-in-out infinite}
+.float-chip .ic{width:26px;height:26px;border-radius:8px;background:var(--gold-tint);display:grid;place-items:center;color:var(--gold);font-family:var(--display);font-size:13px}
+.chip-a{top:10%;left:-11%}
+.chip-b{bottom:5%;right:-4%;animation-delay:2.4s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* ---------- marquee ---------- */
+.marquee-band{background:var(--navy-deep);padding:19px 0;overflow:hidden}
+.marquee{display:flex;width:max-content;animation:scroll 30s linear infinite}
+.marquee-band:hover .marquee{animation-play-state:paused}
+.marquee-item{font-family:var(--display);font-size:15.5px;letter-spacing:.06em;color:#EDE7DA;padding:0 26px;display:flex;align-items:center;gap:26px;white-space:nowrap}
+.marquee-item::after{content:"◆";color:var(--gold);font-size:9px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.about-copy p{color:var(--slate);font-size:16.5px;margin-bottom:18px}
+.about-copy strong{color:var(--navy);font-weight:700}
+.pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{background:var(--white);border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-size:13.5px;font-weight:600;transition:.25s}
+.pill:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.about-cards{display:grid;gap:16px}
+.info-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;display:flex;gap:18px;align-items:flex-start;transition:transform .3s,box-shadow .3s}
+.info-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(22,34,58,.08)}
+.info-card .ic{flex:none;width:46px;height:46px;border-radius:12px;background:var(--gold-tint);color:var(--gold);display:grid;place-items:center}
+.info-card h4{font-family:var(--display);font-size:17px;margin-bottom:4px;letter-spacing:.01em}
+.info-card p{color:var(--slate);font-size:14px}
+
+/* ---------- core services (signature) ---------- */
+.core{background:var(--navy);color:#fff;border-radius:34px;margin:0 14px;position:relative;overflow:hidden}
+.core::before{content:"IC";position:absolute;font-family:var(--display);font-size:520px;line-height:1;color:rgba(184,137,59,.06);right:-60px;top:-90px;letter-spacing:-.08em;pointer-events:none}
+.core .eyebrow{color:var(--gold-soft)}
+.core .section-sub{color:#B9BECB}
+.core-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid rgba(233,228,216,.14)}
+.core-col{padding:40px 34px 44px;border-left:1px solid rgba(233,228,216,.14);position:relative;transition:background .3s}
+.core-col:first-child{border-left:0}
+.core-col:hover{background:rgba(184,137,59,.07)}
+.core-col .k{font-family:var(--display);font-size:15px;letter-spacing:.3em;color:var(--gold-soft)}
+.core-col h3{font-family:var(--display);font-size:26px;margin:14px 0 12px;letter-spacing:.01em}
+.core-col p{color:#B9BECB;font-size:15px;margin-bottom:18px}
+.core-col ul{list-style:none;display:grid;gap:9px}
+.core-col li{color:#DCD6C7;font-size:14px;padding-left:22px;position:relative}
+.core-col li::before{content:"◆";position:absolute;left:0;top:1px;color:var(--gold);font-size:9px}
+
+/* ---------- services grid ---------- */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.skill-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.skill-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.6,.2,1)}
+.skill-card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(22,34,58,.1);border-color:transparent}
+.skill-card:hover::before{transform:scaleX(1)}
+.skill-card .ic{width:48px;height:48px;border-radius:12px;background:var(--gold-tint);color:var(--gold);display:grid;place-items:center;margin-bottom:18px;transition:.3s}
+.skill-card:hover .ic{background:var(--gold);color:#fff}
+.skill-card h4{font-family:var(--display);font-size:18px;margin-bottom:6px;letter-spacing:.01em}
+.skill-card p{color:var(--slate);font-size:14px}
+
+/* ---------- projects ---------- */
+.tabs{display:flex;gap:10px;margin-top:36px;flex-wrap:wrap}
+.tab{background:var(--white);border:1px solid var(--line);border-radius:99px;padding:9px 22px;font-size:13.5px;font-weight:700;cursor:pointer;transition:.25s;font-family:var(--body);color:var(--slate)}
+.tab.active,.tab:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.browser{background:var(--white);border:1px solid var(--line);border-radius:15px;overflow:hidden;text-decoration:none;color:var(--navy);transition:transform .35s cubic-bezier(.2,.6,.2,1),box-shadow .35s;display:block}
+.browser:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(22,34,58,.13)}
+.browser-bar{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);background:#F7F5EF}
+.dots{display:flex;gap:5px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);transition:.3s}
+.browser:hover .dots i:nth-child(1){background:#FF5F57}
+.browser:hover .dots i:nth-child(2){background:#FEBC2E}
+.browser:hover .dots i:nth-child(3){background:#28C840}
+.urlbar{flex:1;background:var(--ivory);border-radius:7px;padding:5px 12px;font-size:11.5px;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+.browser-body{padding:22px 20px 24px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.browser-body h4{font-family:var(--display);font-size:18px;letter-spacing:.01em}
+.browser-body p{color:var(--slate);font-size:13.5px;margin-top:5px}
+.proj-meta{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 11px;border-radius:99px;background:var(--gold-tint);color:var(--gold)}
+.tag.shopify{background:#E7F3EA;color:#1F7A43}
+.visit{font-size:12.5px;font-weight:700;color:var(--gold);display:inline-flex;align-items:center;gap:5px}
+.browser.hide{display:none}
+
+/* ---------- process ---------- */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+.step{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(22,34,58,.08)}
+.step .no{font-family:var(--display);font-size:15px;letter-spacing:.24em;color:var(--gold)}
+.step h4{font-family:var(--display);font-size:17px;margin:12px 0 6px}
+.step p{color:var(--slate);font-size:13.5px}
+
+/* ---------- contact ---------- */
+.contact-card{background:linear-gradient(150deg,var(--navy) 0%,var(--navy-deep) 70%);border-radius:34px;padding:clamp(46px,7vw,90px) clamp(28px,6vw,80px);color:#fff;text-align:center;position:relative;overflow:hidden}
+.contact-card::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(184,137,59,.2),transparent 62%);top:-240px;left:-150px}
+.contact-card::after{content:"";position:absolute;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(217,179,106,.13),transparent 62%);bottom:-210px;right:-130px}
+.contact-card .eyebrow{color:var(--gold-soft)}
+.contact-card h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,5vw,52px);position:relative;z-index:1;margin-top:14px}
+.contact-card>p{color:rgba(255,255,255,.78);max-width:530px;margin:16px auto 36px;font-size:16.5px;position:relative;z-index:1}
+.contact-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--gold-soft);color:var(--navy-deep);transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.btn-outline:hover{border-color:#fff;transform:translateY(-2px)}
+.contact-meta{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;margin-top:44px;position:relative;z-index:1}
+.contact-meta span{color:rgba(255,255,255,.82);font-size:14.5px;display:inline-flex;align-items:center;gap:9px}
+
+footer{padding:38px 0 46px;text-align:center;color:var(--slate);font-size:13.5px}
+footer b{color:var(--navy)}
+footer .fm{font-family:var(--display);letter-spacing:.1em}
+footer .fm span{color:var(--gold)}
+
+/* ---------- floating call button ---------- */
+.fab-call{position:fixed;right:22px;bottom:22px;z-index:200;width:58px;height:58px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(184,137,59,.45);text-decoration:none;animation:fabpulse 2.4s ease-in-out infinite;transition:transform .25s,background .25s,box-shadow .25s}
+.fab-call:hover{background:var(--navy);transform:translateY(-3px) scale(1.06);box-shadow:0 16px 34px rgba(22,34,58,.35)}
+.fab-call svg{width:25px;height:25px}
+.fab-call::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);animation:fabring 2.4s ease-out infinite}
+@keyframes fabpulse{0%,100%{box-shadow:0 10px 26px rgba(184,137,59,.45)}50%{box-shadow:0 10px 30px rgba(184,137,59,.65)}}
+@keyframes fabring{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(1.55);opacity:0}}
+@media(max-width:680px){.fab-call{width:54px;height:54px;right:18px;bottom:18px}}
+
+/* ---------- responsive ---------- */
+@media(max-width:860px){
+  .nav-links{position:fixed;inset:0;background:var(--ivory);opacity:1;flex-direction:column;justify-content:center;align-items:center;gap:30px;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.6,.2,1);z-index:105;margin:0;padding:0}
+  .nav-links.open{transform:none}
+  .nav-links a{font-size:22px;color:var(--navy)}
+  .nav-links .nav-cta{background:var(--navy);color:#fff !important;padding:14px 34px;font-size:18px !important;margin-top:8px}
+  .burger{display:block}
+  nav{background:var(--ivory);box-shadow:0 1px 0 var(--line)}
+}
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .hero-visual{order:-1}
+  .about-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+  .core-grid{grid-template-columns:1fr}
+  .core-col{border-left:0;border-top:1px solid rgba(233,228,216,.14)}
+  .core-col:first-child{border-top:0}
+  .process-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:680px){
+  .skills-grid,.proj-grid,.process-grid{grid-template-columns:1fr}
+  .chip-a{left:3%;top:6%}.chip-b{right:3%;bottom:4%}
+  section{padding:76px 0}
+  .hero{padding-top:126px}
+  .core{border-radius:24px;margin:0 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top">
+      <span class="mono">I<b>C</b></span>
+      <span class="word">
+        <span class="l1">INFI<span>CORE</span></span>
+        <span class="l2">Technologies</span>
+      </span>
+    </a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#core">Expertise</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#contact" class="nav-cta">Start a Project</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-badge rv"><span class="dot"></span> Accepting new projects</span>
+      <h1 class="rv d1">IT solutions built on a <span class="gold">strong core</span></h1>
+      <div class="role-line rv d2">We deliver <span class="swap" id="swap">SEO-first websites</span></div>
+      <p class="hero-desc rv d3">InfiCore Technologies is an IT solutions company specializing in SEO, web development and business automation — building fast, search-ready websites and e-commerce stores that work for your business around the clock.</p>
+      <div class="hero-actions rv d4">
+        <a class="btn btn-primary" href="#projects">See our work
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#contact">Talk to us</a>
+      </div>
+      <div class="hero-stats rv d4">
+        <div class="stat"><div class="num"><span data-count="20">0</span><em>+</em></div><div class="lbl">Live websites</div></div>
+        <div class="stat"><div class="num"><span data-count="6">0</span><em>+</em></div><div class="lbl">Industries served</div></div>
+        <div class="stat"><div class="num"><span data-count="100">0</span><em>%</em></div><div class="lbl">On-time delivery</div></div>
+      </div>
+    </div>
+    <div class="hero-visual rv d2">
+      <div class="mono-panel">
+        <div class="mono-mark" aria-hidden="true"><span class="i">I</span><span class="c">C</span></div>
+        <div class="mono-word">INFI<span>CORE</span></div>
+        <div class="mono-tag">Technologies</div>
+        <div class="float-chip chip-a"><span class="ic">S</span> SEO-first builds</div>
+        <div class="float-chip chip-b"><span class="ic">A</span> Automation ready</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee" id="marquee">
+    <div class="marquee-item">SEO Optimization</div>
+    <div class="marquee-item">Web Development</div>
+    <div class="marquee-item">Automation & APIs</div>
+    <div class="marquee-item">WordPress</div>
+    <div class="marquee-item">Shopify</div>
+    <div class="marquee-item">WooCommerce</div>
+    <div class="marquee-item">Payment Gateways</div>
+    <div class="marquee-item">Core Web Vitals</div>
+    <div class="marquee-item">Hosting & Security</div>
+    <div class="marquee-item">CRM Integrations</div>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <span class="eyebrow rv">Who we are</span>
+      <h2 class="section-title rv d1">Websites that rank, perform and convert</h2>
+      <p class="rv d2">InfiCore Technologies delivers <strong>end-to-end IT solutions</strong> — from custom WordPress and Shopify development to complete e-commerce stores — every build engineered with an SEO-first architecture from day one.</p>
+      <p class="rv d2">Our work covers theme development, store setup, payment gateway integration and <strong>performance optimization</strong> — caching, image compression, CDN and Core Web Vitals. Beyond the website, we automate lead capture, CRM pipelines and email workflows so your business keeps running even when you're offline.</p>
+      <div class="pill-row rv d3">
+        <span class="pill">SEO-first architecture</span>
+        <span class="pill">Clean UI/UX</span>
+        <span class="pill">Speed optimization</span>
+        <span class="pill">Workflow automation</span>
+        <span class="pill">Ongoing support</span>
+      </div>
+    </div>
+    <div class="about-cards">
+      <div class="info-card rv d1">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 21h10"/></svg></div>
+        <div><h4>20+ live client websites</h4><p>Delivered across real estate, education, healthcare, e-commerce, automotive and finance — in India, UAE, Qatar and the US.</p></div>
+      </div>
+      <div class="info-card rv d2">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+        <div><h4>Performance obsessed</h4><p>Caching, compression, CDN setup and Core Web Vitals tuning for fast load times and stronger search rankings.</p></div>
+      </div>
+      <div class="info-card rv d3">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <div><h4>End-to-end ownership</h4><p>Hosting, cPanel, migrations, backups and security — we manage the full lifecycle so clients never worry about the tech.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CORE EXPERTISE ============ -->
+<section id="core" style="padding-top:0">
+  <div class="core" style="padding:88px 0">
+    <div class="wrap" style="position:relative">
+      <span class="eyebrow rv">The InfiCore core</span>
+      <h2 class="section-title rv d1">Three pillars. One outcome — growth.</h2>
+      <p class="section-sub rv d2">Everything we build stands on these three specializations working together.</p>
+      <div class="core-grid">
+        <div class="core-col rv">
+          <div class="k">SEO</div>
+          <h3>Search Optimization</h3>
+          <p>Websites engineered to be found — structure, speed and content working for your rankings.</p>
+          <ul>
+            <li>SEO-first site architecture</li>
+            <li>On-page & technical SEO</li>
+            <li>Core Web Vitals tuning</li>
+            <li>Schema & indexing setup</li>
+          </ul>
+        </div>
+        <div class="core-col rv d1">
+          <div class="k">WEB</div>
+          <h3>Web Development</h3>
+          <p>Custom, responsive builds on WordPress, Shopify and WooCommerce — from blank canvas to live store.</p>
+          <ul>
+            <li>Custom WordPress & Elementor builds</li>
+            <li>Shopify & WooCommerce stores</li>
+            <li>Payment gateway integration</li>
+            <li>Hosting, migration & security</li>
+          </ul>
+        </div>
+        <div class="core-col rv d2">
+          <div class="k">AUTO</div>
+          <h3>Automation</h3>
+          <p>Systems that capture leads and follow up automatically — your website working while you sleep.</p>
+          <ul>
+            <li>Lead capture workflows</li>
+            <li>CRM & third-party integrations</li>
+            <li>Email marketing automation</li>
+            <li>Webhooks & custom APIs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" style="padding-top:70px">
+  <div class="wrap">
+    <span class="eyebrow rv">What we do</span>
+    <h2 class="section-title rv d1">Services</h2>
+    <p class="section-sub rv d2">A complete toolkit for launching and growing your business online.</p>
+    <div class="skills-grid">
+      <div class="skill-card rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div><h4>SEO Optimization</h4><p>Technical SEO, on-page structure and performance tuning that move you up the rankings.</p></div>
+      <div class="skill-card rv d1"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3.5 3 16.5 0 20-3-3.5-3-16.5 0-20z"/></svg></div><h4>WordPress Development</h4><p>Custom theme development and Elementor-based responsive builds from scratch.</p></div>
+      <div class="skill-card rv d2"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg></div><h4>Shopify & WooCommerce</h4><p>Complete store builds — themes, product setup and checkout configuration.</p></div>
+      <div class="skill-card rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5L19 19M19 5l-2.5 2.5M7.5 16.5L5 19"/><circle cx="12" cy="12" r="3.5"/></svg></div><h4>Automation & APIs</h4><p>Webhooks, CRM integrations, lead capture and email workflow automation.</p></div>
+      <div class="skill-card rv d1"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div><h4>Speed Optimization</h4><p>Caching, image compression, CDN and Core Web Vitals improvements.</p></div>
+      <div class="skill-card rv d2"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><h4>Payments & Hosting</h4><p>Secure payment gateways, server management, migrations, backups and security.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" style="padding-top:20px">
+  <div class="wrap">
+    <span class="eyebrow rv">Live work</span>
+    <h2 class="section-title rv d1">Projects delivered by InfiCore</h2>
+    <p class="section-sub rv d2">Every project below is live on the web right now — click any card to visit.</p>
+    <div class="tabs rv d3">
+      <button class="tab active" data-filter="all">All</button>
+      <button class="tab" data-filter="wordpress">WordPress</button>
+      <button class="tab" data-filter="shopify">Shopify</button>
+    </div>
+    <div class="proj-grid" id="projGrid"></div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process" style="padding-top:20px">
+  <div class="wrap">
+    <span class="eyebrow rv">How we work</span>
+    <h2 class="section-title rv d1">A simple, proven process</h2>
+    <div class="process-grid">
+      <div class="step rv"><div class="no">STEP 1</div><h4>Discover</h4><p>We understand your business, audience and goals before writing a single line of code.</p></div>
+      <div class="step rv d1"><div class="no">STEP 2</div><h4>Design & Build</h4><p>SEO-first architecture, clean UI and responsive builds on the right platform for you.</p></div>
+      <div class="step rv d2"><div class="no">STEP 3</div><h4>Automate</h4><p>Lead capture, CRM and email workflows connected so nothing slips through.</p></div>
+      <div class="step rv d3"><div class="no">STEP 4</div><h4>Launch & Support</h4><p>Hosting, security and ongoing support — we stay with you after go-live.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="contact-card rv">
+      <span class="eyebrow">Let's work together</span>
+      <h2>Have a project in mind?</h2>
+      <p>From a single landing page to a full e-commerce store with automation — call us and let's discuss how InfiCore can build it for you.</p>
+      <div class="contact-actions">
+        <a class="btn btn-gold" href="tel:+919016692421">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +91 90166 92421
+        </a>
+        <a class="btn btn-outline" href="tel:+917359736994">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +91 73597 36994
+        </a>
+      </div>
+      <div class="contact-meta">
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg> Vadodara, Gujarat, India</span>
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> We reply within 24 hours</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLOATING CALL BUTTON ============ -->
+<a class="fab-call" href="tel:+919016692421" aria-label="Call InfiCore Technologies">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+</a>
+
+<footer>
+  <div class="wrap">© 2026 <b class="fm">INFI<span>CORE</span> TECHNOLOGIES</b> — IT Solutions · SEO · Web Development · Automation</div>
+</footer>
+
+<script>
+/* ---------- projects data ---------- */
+const projects=[
+ {d:"poojapublication.com",n:"Pooja Publication",t:"shopify",desc:"E-commerce bookstore with full product catalog and payments"},
+ {d:"lixusspaces.com",n:"Lixus Spaces",t:"shopify",desc:"Shopify store with custom theme and checkout setup"},
+ {d:"focusedu.org",n:"Focus Education",t:"wordpress",desc:"Education platform built with WordPress & Elementor"},
+ {d:"marquisweb.com/creditdayy",n:"Creditdayy",t:"wordpress",desc:"Finance & credit services website with lead workflow"},
+ {d:"serpanch.com",n:"Serpanch",t:"wordpress",desc:"Business services platform with SEO-first build"},
+ {d:"bericpa.com",n:"Ber CPA",t:"wordpress",desc:"Accounting & CPA firm website — clean, professional UI"},
+ {d:"supervetus.com",n:"Supervetus",t:"wordpress",desc:"Custom responsive business website"},
+ {d:"zarabi.ae",n:"Zarabi",t:"wordpress",desc:"UAE business website with modern UI"},
+ {d:"sandycuevas.com",n:"Sandy Cuevas",t:"wordpress",desc:"Personal brand website with clean design"},
+ {d:"titanenergy.qa",n:"Titan Energy",t:"wordpress",desc:"Energy sector corporate website — Qatar"},
+ {d:"aoxdentallab.us",n:"AOX Dental Lab",t:"wordpress",desc:"Healthcare website for a US dental laboratory"},
+ {d:"wavesurferdoha.com",n:"Wavesurfer Doha",t:"wordpress",desc:"Water sports & adventure booking website"},
+ {d:"easydriverentalcars.com",n:"Easy Drive Rentals",t:"wordpress",desc:"Car rental website with enquiry workflow"},
+ {d:"lataxandbusiness.com",n:"LA Tax & Business",t:"wordpress",desc:"Financial services website — Los Angeles"},
+ {d:"stammeringcare.com",n:"Stammering Care",t:"wordpress",desc:"Healthcare & therapy services website"},
+ {d:"madhusmriti.com",n:"Madhusmriti",t:"wordpress",desc:"Brand website with custom Elementor build"},
+ {d:"divvinenumbers.com",n:"Divvine Numbers",t:"wordpress",desc:"Numerology services website"}
+];
+
+const grid=document.getElementById('projGrid');
+grid.innerHTML=projects.map((p,i)=>`
+ <a class="browser rv ${'d'+(i%3+1)}" data-type="${p.t}" href="https://${p.d}" target="_blank" rel="noopener">
+   <div class="browser-bar"><div class="dots"><i></i><i></i><i></i></div><div class="urlbar">https://${p.d}</div></div>
+   <div class="browser-body">
+     <div><h4>${p.n}</h4><p>${p.desc}</p></div>
+     <div class="proj-meta"><span class="tag ${p.t}">${p.t==='shopify'?'Shopify':'WordPress'}</span><span class="visit">Visit site <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+   </div>
+ </a>`).join('');
+
+/* tabs filter */
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  const f=t.dataset.filter;
+  document.querySelectorAll('.browser').forEach(c=>{
+    c.classList.toggle('hide',f!=='all'&&c.dataset.type!==f);
+  });
+}));
+
+/* ---------- nav ---------- */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
+const burger=document.getElementById('burger'),links=document.getElementById('navLinks');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');links.classList.toggle('open')});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');links.classList.remove('open')}));
+
+/* ---------- scroll reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ---------- typing effect ---------- */
+const words=["SEO-first websites","custom web development","e-commerce stores","business automation","growth, end to end"];
+const swap=document.getElementById('swap');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced){
+  let wi=0,ci=0,del=false;
+  (function type(){
+    const w=words[wi];
+    swap.textContent=w.slice(0,ci);
+    if(!del&&ci<w.length){ci++;setTimeout(type,60)}
+    else if(!del){del=true;setTimeout(type,1700)}
+    else if(ci>0){ci--;setTimeout(type,32)}
+    else{del=false;wi=(wi+1)%words.length;setTimeout(type,300)}
+  })();
+}else{swap.textContent=words[0];}
+
+/* ---------- counters ---------- */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,end=+el.dataset.count,dur=1400,t0=performance.now();
+  (function tick(t){
+    const p=Math.min((t-t0)/dur,1);
+    el.textContent=Math.round(end*(1-Math.pow(1-p,3)));
+    if(p<1)requestAnimationFrame(tick);
+  })(t0);
+  cio.unobserve(el);
+}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* ---------- marquee duplicate ---------- */
+const mq=document.getElementById('marquee');
+mq.innerHTML+=mq.innerHTML;
+</script>
+</body>
+</html>
